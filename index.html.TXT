@@ -1,0 +1,1299 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>منصة إتقان</title>
+    <!-- تضمين خط Cairo من Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700&display=swap" rel="stylesheet">
+    <!-- تضمين مكتبة Tailwind CSS من CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- تضمين أيقونات Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        body {
+            font-family: 'Cairo', sans-serif;
+            background-color: #1a202c; /* لون الخلفية الداكن */
+            color: #e2e8f0;
+            overflow-x: hidden;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: flex-start;
+            min-height: 100vh;
+            position: relative;
+        }
+
+        /* Gradient hero background with animated dots */
+        .hero-bg {
+            background-image: linear-gradient(135deg, #2b2c6a 0%, #0c1a4b 100%);
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            animation: fadeIn 1s ease-in-out;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        .dot {
+            position: absolute;
+            background-color: rgba(140, 150, 255, 0.2);
+            border-radius: 50%;
+            animation: moveDots 10s linear infinite;
+        }
+        .dot-1 { top: 10%; left: 20%; width: 6px; height: 6px; animation-delay: 0s; }
+        .dot-2 { bottom: 15%; right: 25%; width: 8px; height: 8px; animation-delay: 2s; }
+        .dot-3 { top: 40%; right: 10%; width: 5px; height: 5px; animation-delay: 4s; }
+        .dot-4 { bottom: 5%; left: 50%; width: 7px; height: 7px; animation-delay: 6s; }
+        .dot-5 { top: 60%; left: 30%; width: 9px; height: 9px; animation-delay: 8s; }
+
+        @keyframes moveDots {
+            0% { transform: translate(0, 0); }
+            50% { transform: translate(50px, -50px); }
+            100% { transform: translate(0, 0); }
+        }
+
+        .card {
+            background-color: #2d3748;
+            border-radius: 1rem;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1-rgba(0, 0, 0, 0.06);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        
+        .btn-primary {
+            background-color: #4c51bf;
+            color: #ffffff;
+            font-weight: 700;
+            padding: 0.75rem 1.5rem;
+            border-radius: 0.5rem;
+            transition: background-color 0.3s ease, transform 0.3s ease;
+        }
+        .btn-primary:hover {
+            background-color: #434190;
+            transform: translateY(-2px);
+        }
+        
+        /* Added for hover effects on buttons */
+        .card-link:hover .icon {
+            transform: scale(1.1);
+            color: #c084fc;
+        }
+
+        .input-field {
+            background-color: #4a5568;
+            color: #e2e8f0;
+            border-radius: 0.5rem;
+            padding: 0.75rem 1rem;
+            border: 1px solid transparent;
+            transition: border-color 0.3s ease;
+        }
+
+        .input-field:focus {
+            outline: none;
+            border-color: #4c51bf;
+        }
+        
+        /* New CSS for animated page transitions */
+        .page-transition {
+            opacity: 0;
+            transform: scale(0.95);
+            transition: opacity 0.5s ease-in-out, transform 0.5s ease-in-out;
+            pointer-events: none;
+            position: absolute; /* Keep pages hidden out of view */
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+        }
+        .page-active {
+            opacity: 1;
+            transform: scale(1);
+            pointer-events: auto;
+            position: static; /* Let active page flow normally */
+        }
+        .progress-bar {
+            height: 10px;
+            background-image: linear-gradient(to right, #6366f1, #c084fc);
+            border-radius: 9999px;
+            width: 80%;
+            animation: fillProgress 2s forwards;
+        }
+        @keyframes fillProgress {
+            from { width: 0%; }
+            to { width: 80%; }
+        }
+
+        /* NEW CSS for materials page header */
+        .materials-header {
+            background-image: url('https://placehold.co/1200x400/2B2C6A/e2e8f0?text=Your+Image+Here');
+            background-size: cover;
+            background-position: center;
+            position: relative;
+            height: 250px;
+            width: 100vw;
+            margin-left: calc(50% - 50vw);
+            margin-right: calc(50% - 50vw);
+            z-index: 0;
+            filter: grayscale(80%) brightness(50%);
+        }
+        .materials-header::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.4);
+            backdrop-filter: blur(2px);
+            z-index: 1;
+        }
+        .materials-header-content {
+            position: relative;
+            z-index: 2;
+        }
+        .material-card {
+            background-color: #2d3748;
+            border-radius: 1rem;
+            padding: 1.5rem;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+            transition: transform 0.3s ease;
+        }
+        .material-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.2), 0 4px 6px -2px rgba(0, 0, 0, 0.1);
+        }
+        .badge {
+            display: inline-block;
+            padding: 0.25rem 0.75rem;
+            border-radius: 9999px;
+            font-size: 0.75rem;
+            font-weight: 700;
+        }
+        .badge-green { background-color: #10b981; color: #ffffff; }
+        .badge-purple { background-color: #8b5cf6; color: #ffffff; }
+        .badge-blue { background-color: #4c51bf; color: #ffffff; }
+        .card-btn {
+            background-color: transparent;
+            border: 1px solid #4a5568;
+            color: #cbd5e0;
+            padding: 0.5rem 1rem;
+            border-radius: 0.5rem;
+            transition: background-color 0.3s ease, color 0.3s ease;
+        }
+        .card-btn:hover {
+            background-color: #4c51bf;
+            color: #ffffff;
+            border-color: #4c51bf;
+        }
+
+        .tab-btn {
+            padding: 0.5rem 1.5rem;
+            background-color: #2d3748;
+            color: #cbd5e0;
+            border-radius: 9999px;
+            transition: background-color 0.3s ease, color 0.3s ease;
+            box-shadow: 0 4px 6px -1px rgba(0,0,0,0.1);
+        }
+
+        .tab-btn.active {
+            background-color: #4c51bf;
+            color: #ffffff;
+            box-shadow: 0 4px 6px -1px rgba(76, 81, 191, 0.3);
+        }
+
+        /* NEW CSS for Study Plan Tree */
+        .study-tree {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            position: relative;
+            padding-top: 2rem;
+        }
+        .study-tree-level {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 2rem;
+            position: relative;
+            padding-top: 4rem;
+        }
+        .study-tree-level:not(:last-child)::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 2px;
+            height: 2rem;
+            background-color: #4a5568;
+        }
+        .study-tree-node {
+            background-color: #2d3748;
+            padding: 1rem 2rem;
+            border-radius: 1rem;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.2);
+            position: relative;
+            text-align: center;
+            min-width: 150px;
+            transition: transform 0.3s ease;
+            cursor: pointer;
+        }
+        .study-tree-node:hover {
+            transform: translateY(-5px) scale(1.02);
+            box-shadow: 0 8px 12px rgba(0, 0, 0, 0.3);
+        }
+        .study-tree-node h4 {
+            font-size: 1.125rem;
+            font-weight: bold;
+        }
+        .study-tree-node p {
+            font-size: 0.875rem;
+            color: #cbd5e0;
+            margin-top: 0.25rem;
+        }
+        .study-tree-level-label {
+            position: absolute;
+            top: 0;
+            right: 100%;
+            margin-right: 1rem;
+            padding: 0.25rem 0.75rem;
+            background-color: #4c51bf;
+            color: #fff;
+            border-radius: 9999px;
+            font-size: 0.875rem;
+            transform: translateY(-50%);
+        }
+
+        .study-tree-node::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            right: 50%;
+            transform: translateX(50%);
+            width: 2px;
+            height: 2rem;
+            background-color: #4a5568;
+        }
+        
+        .study-tree-level:not(:last-child) .study-tree-node::before {
+            content: '';
+            position: absolute;
+            bottom: -2rem;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 2px;
+            height: 2rem;
+            background-color: #4a5568;
+        }
+        
+        .study-tree-level-line {
+            position: relative;
+            width: 100%;
+            height: 2rem;
+        }
+        .study-tree-level-line::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 2px;
+            height: 100%;
+            background-color: #4a5568;
+        }
+        @media (min-width: 768px) {
+            .study-tree-level-line::before {
+                content: none;
+            }
+            .study-tree-level {
+                flex-direction: row;
+                justify-content: center;
+                gap: 2rem;
+            }
+            .study-tree-level:not(:first-child) {
+                position: relative;
+            }
+            .study-tree-level::before {
+                content: '';
+                position: absolute;
+                bottom: 100%;
+                left: 50%;
+                transform: translateX(-50%);
+                width: 2px;
+                height: 2rem;
+                background-color: #4a5568;
+            }
+            .study-tree-node {
+                margin-top: 4rem;
+                position: relative;
+            }
+            .study-tree-node::before {
+                content: '';
+                position: absolute;
+                bottom: 100%;
+                left: 50%;
+                transform: translateX(-50%);
+                width: 2px;
+                height: 2rem;
+                background-color: #4a5568;
+            }
+            .study-tree-node::after {
+                content: '';
+                position: absolute;
+                top: -2rem;
+                left: 50%;
+                transform: translateX(-50%);
+                width: 2px;
+                height: 2rem;
+                background-color: #4a5568;
+            }
+            .study-tree-node:not(:first-child)::before {
+                content: '';
+                position: absolute;
+                top: -1rem;
+                right: 50%;
+                width: calc(100% + 2rem);
+                height: 2px;
+                background-color: #4a5568;
+            }
+            .study-tree-node:not(:first-child)::after {
+                content: '';
+                position: absolute;
+                top: -1rem;
+                left: 50%;
+                width: 2px;
+                height: 1rem;
+                background-color: #4a5568;
+            }
+            .study-tree-level-line::before {
+                content: '';
+                position: absolute;
+                top: 0;
+                left: 0;
+                width: 100%;
+                height: 2px;
+                background-color: #4a5568;
+            }
+            .study-tree-level-line-main {
+                position: absolute;
+                top: 0;
+                left: 50%;
+                transform: translateX(-50%);
+                width: 2px;
+                height: 2rem;
+                background-color: #4a5568;
+            }
+            
+        }
+        
+    </style>
+</head>
+<body>
+
+    <!-- Background gradient and animated dots -->
+    <div class="hero-bg">
+        <div class="dot dot-1"></div>
+        <div class="dot dot-2"></div>
+        <div class="dot dot-3"></div>
+        <div class="dot dot-4"></div>
+        <div class="dot dot-5"></div>
+    </div>
+
+    <!-- Login Page -->
+    <div id="login-page" class="page-active w-full max-w-md mx-auto z-10 p-8">
+        <div class="card p-8">
+            <h1 class="text-3xl font-bold text-center mb-8">تسجيل الدخول</h1>
+            
+            <form id="login-form" class="space-y-6">
+                <!-- Email/Username Input -->
+                <div>
+                    <label for="email" class="block text-sm font-medium mb-2">البريد الإلكتروني / اسم المستخدم</label>
+                    <input type="text" id="email" name="email" class="w-full input-field" placeholder="أدخل بريدك الإلكتروني أو اسم المستخدم">
+                </div>
+
+                <!-- Password Input -->
+                <div>
+                    <label for="password" class="block text-sm font-medium mb-2">كلمة المرور</label>
+                    <input type="password" id="password" name="password" class="w-full input-field" placeholder="أدخل كلمة المرور">
+                </div>
+
+                <!-- Forgot Password Link -->
+                <div class="text-left text-sm">
+                    <a href="#" class="text-blue-400 hover:underline">نسيت كلمة المرور؟</a>
+                </div>
+
+                <!-- Login Button -->
+                <div>
+                    <button type="submit" class="w-full btn-primary flex items-center justify-center space-x-2 space-x-reverse">
+                        <i class="fa-solid fa-sign-in-alt ml-2"></i>
+                        تسجيل الدخول
+                    </button>
+                </div>
+            </form>
+
+            <!-- Guest Login Button -->
+            <div class="mt-4">
+                <button id="guest-login-btn" class="w-full bg-gray-600 hover:bg-gray-700 text-white font-bold py-3 px-6 rounded-lg shadow-lg transition duration-300 transform hover:scale-105">
+                    <i class="fa-solid fa-user-circle ml-2"></i>
+                    الدخول كضيف
+                </button>
+            </div>
+
+            <!-- Create New Account Link -->
+            <div class="mt-8 text-center text-sm">
+                <span>ليس لديك حساب؟ </span>
+                <a href="#" class="text-blue-400 hover:underline">أنشئ حساباً جديداً</a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main Hub Page (Initially Hidden) -->
+    <div id="main-hub-page" class="page-transition w-full z-10 p-8">
+        <div class="container mx-auto">
+            <h1 class="text-4xl font-bold text-center mb-12">الواجهة الرئيسية</h1>
+            
+            <!-- Quick Access Buttons -->
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-12">
+                <a href="#" id="materials-link" class="card p-6 flex flex-col items-center hover:scale-105 transform transition-transform duration-300 cursor-pointer card-link">
+                    <i class="fa-solid fa-folder-open text-4xl text-blue-400 mb-4 icon transition-transform duration-300"></i>
+                    <p class="text-lg font-bold">ملفات المواد</p>
+                </a>
+                
+                <!-- Updated link for Exams page -->
+                <a href="#" id="exams-link" class="card p-6 flex flex-col items-center hover:scale-105 transform transition-transform duration-300 cursor-pointer card-link">
+                    <i class="fa-solid fa-file-alt text-4xl text-green-400 mb-4 icon transition-transform duration-300"></i>
+                    <p class="text-lg font-bold">امتحانات تجريبية</p>
+                </a>
+
+                <!-- Updated link for Study Plan page -->
+                <a href="#" id="study-plan-link" class="card p-6 flex flex-col items-center hover:scale-105 transform transition-transform duration-300 cursor-pointer card-link">
+                    <i class="fa-solid fa-sitemap text-4xl text-purple-400 mb-4 icon transition-transform duration-300"></i>
+                    <p class="text-lg font-bold">الخطة الدراسية</p>
+                </a>
+
+                <a href="#" id="dashboard-link" class="card p-6 flex flex-col items-center hover:scale-105 transform transition-transform duration-300 cursor-pointer card-link">
+                    <i class="fa-solid fa-tachometer-alt text-4xl text-yellow-400 mb-4 icon transition-transform duration-300"></i>
+                    <p class="text-lg font-bold">لوحة تحكم الطالب</p>
+                </a>
+            </div>
+
+            <!-- Latest News Section -->
+            <div class="card p-8">
+                <h2 class="text-xl font-bold mb-4">آخر الأخبار</h2>
+                <div class="space-y-4">
+                    <div class="bg-gray-700 p-4 rounded-lg flex items-start space-x-4 space-x-reverse">
+                        <i class="fa-solid fa-bullhorn text-blue-400 mt-1"></i>
+                        <div>
+                            <p class="font-semibold">تحديثات جديدة للمنصة!</p>
+                            <p class="text-sm text-gray-400">تم إضافة ميزات جديدة لتحسين تجربتك في التعلم.</p>
+                        </div>
+                    </div>
+                    <div class="bg-gray-700 p-4 rounded-lg flex items-start space-x-4 space-x-reverse">
+                        <i class="fa-solid fa-chalkboard-teacher text-green-400 mt-1"></i>
+                        <div>
+                            <p class="font-semibold">فصول دراسية جديدة قادمة</p>
+                            <p class="text-sm text-gray-400">استعد لمواضيع جديدة في الأدب والتاريخ.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Materials Page (Initially Hidden) -->
+    <div id="materials-page" class="page-transition w-full z-10">
+        <!-- New Header Section -->
+        <header class="materials-header flex items-center justify-center text-center px-4">
+            <div class="materials-header-content text-white">
+                <h1 class="text-4xl font-bold mb-2">ملفات المواد الدراسية</h1>
+                <p class="text-lg font-light mb-1">تصفح المواد المرتبة حسب المستوى</p>
+                <p class="text-md font-light">مستوى المستوى</p>
+            </div>
+            <!-- Back Button overlay -->
+            <button id="back-to-main-btn-materials" class="absolute top-8 right-8 flex items-center text-gray-300 hover:text-white transition-colors duration-200 z-30">
+                <i class="fa-solid fa-arrow-right-from-bracket ml-2"></i>
+                <span>العودة للواجهة الرئيسية</span>
+            </button>
+        </header>
+
+        <!-- Tabs Section -->
+        <div class="container mx-auto max-w-7xl px-4 -mt-12 z-10 relative">
+            <div class="flex flex-wrap justify-center gap-4 mb-8">
+                <button id="tab-materials-1" class="tab-btn active">مستوى 1</button>
+                <button id="tab-materials-2" class="tab-btn">مستوى 2</button>
+                <button id="tab-materials-3" class="tab-btn">مستوى 3</button>
+                <button id="tab-materials-4" class="tab-btn">مستوى 4</button>
+            </div>
+
+            <!-- Materials Containers for each level -->
+            <div id="level-1-materials" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+                 <div class="text-center p-8 text-gray-400">
+                    <p>لا توجد مواد في هذا المستوى حاليًا.</p>
+                </div>
+            </div>
+
+            <div id="level-2-materials" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 hidden">
+                <div class="material-card">
+                    <h3 class="text-lg font-semibold mb-2">Listening Skills</h3>
+                    <p class="text-gray-400 text-sm mb-1">رمز المادة: 8255</p>
+                    <p class="text-gray-400 text-sm mb-4">المستوى: 2</p>
+                    <div class="flex items-center justify-between space-x-2 space-x-reverse mt-auto">
+                        <button class="card-btn flex-1 flex items-center justify-center space-x-2 space-x-reverse text-sm">
+                            <i class="fa-solid fa-eye ml-1"></i>
+                            <span>عرض المادة</span>
+                        </button>
+                        <button class="card-btn flex-1 flex items-center justify-center space-x-2 space-x-reverse text-sm">
+                            <i class="fa-solid fa-star ml-1"></i>
+                            <span>إضافة للمفضلة</span>
+                        </button>
+                    </div>
+                </div>
+                <div class="material-card">
+                    <h3 class="text-lg font-semibold mb-2">English Proficiency (1)</h3>
+                    <p class="text-gray-400 text-sm mb-1">رمز المادة: 8256</p>
+                    <p class="text-gray-400 text-sm mb-4">المستوى: 2</p>
+                    <div class="flex items-center justify-between space-x-2 space-x-reverse mt-auto">
+                        <button class="card-btn flex-1 flex items-center justify-center space-x-2 space-x-reverse text-sm">
+                            <i class="fa-solid fa-eye ml-1"></i>
+                            <span>عرض المادة</span>
+                        </button>
+                        <button class="card-btn flex-1 flex items-center justify-center space-x-2 space-x-reverse text-sm">
+                            <i class="fa-solid fa-star ml-1"></i>
+                            <span>إضافة للمفضلة</span>
+                        </button>
+                    </div>
+                </div>
+                <div class="material-card">
+                    <h3 class="text-lg font-semibold mb-2">Writing(1)</h3>
+                    <p class="text-gray-400 text-sm mb-1">رمز المادة: 8253</p>
+                    <p class="text-gray-400 text-sm mb-4">المستوى: 2</p>
+                    <div class="flex items-center justify-between space-x-2 space-x-reverse mt-auto">
+                        <button class="card-btn flex-1 flex items-center justify-center space-x-2 space-x-reverse text-sm">
+                            <i class="fa-solid fa-eye ml-1"></i>
+                            <span>عرض المادة</span>
+                        </button>
+                        <button class="card-btn flex-1 flex items-center justify-center space-x-2 space-x-reverse text-sm">
+                            <i class="fa-solid fa-star ml-1"></i>
+                            <span>إضافة للمفضلة</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <div id="level-3-materials" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 hidden">
+                <div class="material-card">
+                    <h3 class="text-lg font-semibold mb-2">Literature(2):A Survey of English Lit.</h3>
+                    <p class="text-gray-400 text-sm mb-1">رمز المادة: 8355</p>
+                    <p class="text-gray-400 text-sm mb-4">المستوى: 3</p>
+                    <div class="flex items-center justify-between space-x-2 space-x-reverse mt-auto">
+                        <button class="card-btn flex-1 flex items-center justify-center space-x-2 space-x-reverse text-sm">
+                            <i class="fa-solid fa-eye ml-1"></i>
+                            <span>عرض المادة</span>
+                        </button>
+                        <button class="card-btn flex-1 flex items-center justify-center space-x-2 space-x-reverse text-sm">
+                            <i class="fa-solid fa-star ml-1"></i>
+                            <span>إضافة للمفضلة</span>
+                        </button>
+                    </div>
+                </div>
+                <div class="material-card">
+                    <h3 class="text-lg font-semibold mb-2">English Proficiency (2)</h3>
+                    <p class="text-gray-400 text-sm mb-1">رمز المادة: 8353</p>
+                    <p class="text-gray-400 text-sm mb-4">المستوى: 3</p>
+                    <div class="flex items-center justify-between space-x-2 space-x-reverse mt-auto">
+                        <button class="card-btn flex-1 flex items-center justify-center space-x-2 space-x-reverse text-sm">
+                            <i class="fa-solid fa-eye ml-1"></i>
+                            <span>عرض المادة</span>
+                        </button>
+                        <button class="card-btn flex-1 flex items-center justify-center space-x-2 space-x-reverse text-sm">
+                            <i class="fa-solid fa-star ml-1"></i>
+                            <span>إضافة للمفضلة</span>
+                        </button>
+                    </div>
+                </div>
+                <div class="material-card">
+                    <h3 class="text-lg font-semibold mb-2">Structure(II)</h3>
+                    <p class="text-gray-400 text-sm mb-1">رمز المادة: 8354</p>
+                    <p class="text-gray-400 text-sm mb-4">المستوى: 3</p>
+                    <div class="flex items-center justify-between space-x-2 space-x-reverse mt-auto">
+                        <button class="card-btn flex-1 flex items-center justify-center space-x-2 space-x-reverse text-sm">
+                            <i class="fa-solid fa-eye ml-1"></i>
+                            <span>عرض المادة</span>
+                        </button>
+                        <button class="card-btn flex-1 flex items-center justify-center space-x-2 space-x-reverse text-sm">
+                            <i class="fa-solid fa-star ml-1"></i>
+                            <span>إضافة للمفضلة</span>
+                        </button>
+                    </div>
+                </div>
+                <div class="material-card">
+                    <h3 class="text-lg font-semibold mb-2">Literature(I):Literary Appreciation</h3>
+                    <p class="text-gray-400 text-sm mb-1">رمز المادة: 8352</p>
+                    <p class="text-gray-400 text-sm mb-4">المستوى: 3</p>
+                    <div class="flex items-center justify-between space-x-2 space-x-reverse mt-auto">
+                        <button class="card-btn flex-1 flex items-center justify-center space-x-2 space-x-reverse text-sm">
+                            <i class="fa-solid fa-eye ml-1"></i>
+                            <span>عرض المادة</span>
+                        </button>
+                        <button class="card-btn flex-1 flex items-center justify-center space-x-2 space-x-reverse text-sm">
+                            <i class="fa-solid fa-star ml-1"></i>
+                            <span>إضافة للمفضلة</span>
+                        </button>
+                    </div>
+                </div>
+                <div class="material-card">
+                    <h3 class="text-lg font-semibold mb-2">Romantic Literature</h3>
+                    <p class="text-gray-400 text-sm mb-1">رمز المادة: 8358</p>
+                    <p class="text-gray-400 text-sm mb-4">المستوى: 3</p>
+                    <div class="flex items-center justify-between space-x-2 space-x-reverse mt-auto">
+                        <button class="card-btn flex-1 flex items-center justify-center space-x-2 space-x-reverse text-sm">
+                            <i class="fa-solid fa-eye ml-1"></i>
+                            <span>عرض المادة</span>
+                        </button>
+                        <button class="card-btn flex-1 flex items-center justify-center space-x-2 space-x-reverse text-sm">
+                            <i class="fa-solid fa-star ml-1"></i>
+                            <span>إضافة للمفضلة</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <div id="level-4-materials" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 hidden">
+                <div class="material-card">
+                    <h3 class="text-lg font-semibold mb-2">Literature(III):The English Novel</h3>
+                    <p class="text-gray-400 text-sm mb-1">رمز المادة: 8451</p>
+                    <p class="text-gray-400 text-sm mb-4">المستوى: 4</p>
+                    <div class="flex items-center justify-between space-x-2 space-x-reverse mt-auto">
+                        <button class="card-btn flex-1 flex items-center justify-center space-x-2 space-x-reverse text-sm">
+                            <i class="fa-solid fa-eye ml-1"></i>
+                            <span>عرض المادة</span>
+                        </button>
+                        <button class="card-btn flex-1 flex items-center justify-center space-x-2 space-x-reverse text-sm">
+                            <i class="fa-solid fa-star ml-1"></i>
+                            <span>إضافة للمفضلة</span>
+                        </button>
+                    </div>
+                </div>
+                <div class="material-card">
+                    <h3 class="text-lg font-semibold mb-2">Discourse Analysis</h3>
+                    <p class="text-gray-400 text-sm mb-1">رمز المادة: 8459</p>
+                    <p class="text-gray-400 text-sm mb-4">المستوى: 4</p>
+                    <div class="flex items-center justify-between space-x-2 space-x-reverse mt-auto">
+                        <button class="card-btn flex-1 flex items-center justify-center space-x-2 space-x-reverse text-sm">
+                            <i class="fa-solid fa-eye ml-1"></i>
+                            <span>عرض المادة</span>
+                        </button>
+                        <button class="card-btn flex-1 flex items-center justify-center space-x-2 space-x-reverse text-sm">
+                            <i class="fa-solid fa-star ml-1"></i>
+                            <span>إضافة للمفضلة</span>
+                        </button>
+                    </div>
+                </div>
+                <div class="material-card">
+                    <h3 class="text-lg font-semibold mb-2">Translation(II)</h3>
+                    <p class="text-gray-400 text-sm mb-1">رمز المادة: 8453</p>
+                    <p class="text-gray-400 text-sm mb-4">المستوى: 4</p>
+                    <div class="flex items-center justify-between space-x-2 space-x-reverse mt-auto">
+                        <button class="card-btn flex-1 flex items-center justify-center space-x-2 space-x-reverse text-sm">
+                            <i class="fa-solid fa-eye ml-1"></i>
+                            <span>عرض المادة</span>
+                        </button>
+                        <button class="card-btn flex-1 flex items-center justify-center space-x-2 space-x-reverse text-sm">
+                            <i class="fa-solid fa-star ml-1"></i>
+                            <span>إضافة للمفضلة</span>
+                        </button>
+                    </div>
+                </div>
+                <div class="material-card">
+                    <h3 class="text-lg font-semibold mb-2">Literature (IV) :Drama</h3>
+                    <p class="text-gray-400 text-sm mb-1">رمز المادة: 8454</p>
+                    <p class="text-gray-400 text-sm mb-4">المستوى: 4</p>
+                    <div class="flex items-center justify-between space-x-2 space-x-reverse mt-auto">
+                        <button class="card-btn flex-1 flex items-center justify-center space-x-2 space-x-reverse text-sm">
+                            <i class="fa-solid fa-eye ml-1"></i>
+                            <span>عرض المادة</span>
+                        </button>
+                        <button class="card-btn flex-1 flex items-center justify-center space-x-2 space-x-reverse text-sm">
+                            <i class="fa-solid fa-star ml-1"></i>
+                            <span>إضافة للمفضلة</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <!-- Experimental Exams Page (Initially Hidden) -->
+    <div id="exams-page" class="page-transition w-full z-10 p-8">
+        <div class="container mx-auto max-w-7xl">
+            <header class="flex flex-col items-center text-center mb-12">
+                <!-- Back Button -->
+                <button id="back-to-main-btn-exams" class="absolute top-8 right-8 flex items-center text-gray-400 hover:text-white transition-colors duration-200">
+                    <i class="fa-solid fa-arrow-right-long ml-2"></i>
+                    <span>العودة للواجهة الرئيسية</span>
+                </button>
+                <h1 class="text-4xl font-bold mb-2">الامتحانات التجريبية</h1>
+                <p class="text-lg text-gray-400">
+                    اختبر معرفتك ومهاراتك من خلال امتحانات تجريبية شاملة لجميع المواد
+                </p>
+            </header>
+    
+            <!-- Tabs Section -->
+            <div class="flex flex-wrap justify-center gap-4 mb-8">
+                <button id="tab-exams-1" class="tab-btn active">المستوى الأول</button>
+                <button id="tab-exams-2" class="tab-btn">المستوى الثاني</button>
+                <button id="tab-exams-3" class="tab-btn">المستوى الثالث</button>
+                <button id="tab-exams-4" class="tab-btn">المستوى الرابع</button>
+            </div>
+    
+            <!-- Exams Containers for each level -->
+            <div id="level-1-exams" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
+                <!-- Exam Card: Arabic Language -->
+                <div class="card p-6 flex flex-col items-center text-center">
+                    <h3 class="text-sm font-light text-gray-400">0111</h3>
+                    <h2 class="text-lg font-bold my-2">اللغة العربية (1)</h2>
+                    <div class="text-sm text-gray-400 flex items-center mb-1 space-x-2 space-x-reverse">
+                        <i class="fa-solid fa-circle-info text-blue-400"></i>
+                        <span>عام</span>
+                    </div>
+                    <div class="text-sm text-gray-400 flex items-center mb-1 space-x-2 space-x-reverse">
+                        <i class="fa-solid fa-layer-group text-purple-400"></i>
+                        <span>المستوى 1</span>
+                    </div>
+                    <p class="text-xs text-yellow-400 mt-2">سيكون هذا الاختبار متاحًا قريبًا</p>
+                    <div class="absolute top-4 left-4 badge badge-purple">قريباً</div>
+                </div>
+
+                <!-- Exam Card: English Proficiency -->
+                <div class="card p-6 flex flex-col items-center text-center">
+                    <h3 class="text-sm font-light text-gray-400">0113</h3>
+                    <h2 class="text-lg font-bold my-2">اللغة الانجليزية (1)</h2>
+                    <div class="text-sm text-gray-400 flex items-center mb-1 space-x-2 space-x-reverse">
+                        <i class="fa-solid fa-circle-info text-blue-400"></i>
+                        <span>عام</span>
+                    </div>
+                    <div class="text-sm text-gray-400 flex items-center mb-1 space-x-2 space-x-reverse">
+                        <i class="fa-solid fa-layer-group text-purple-400"></i>
+                        <span>المستوى 1</span>
+                    </div>
+                    <p class="text-xs text-yellow-400 mt-2">سيكون هذا الاختبار متاحًا قريبًا</p>
+                    <div class="absolute top-4 left-4 badge badge-purple">قريباً</div>
+                </div>
+
+                <!-- Exam Card: Listening Skills -->
+                <div class="card p-6 flex flex-col items-center text-center">
+                    <h3 class="text-sm font-light text-gray-400">0106</h3>
+                    <h2 class="text-lg font-bold my-2">المهارات الحياتية</h2>
+                    <div class="text-sm text-gray-400 flex items-center mb-1 space-x-2 space-x-reverse">
+                        <i class="fa-solid fa-circle-info text-blue-400"></i>
+                        <span>عام</span>
+                    </div>
+                    <div class="text-sm text-gray-400 flex items-center mb-1 space-x-2 space-x-reverse">
+                        <i class="fa-solid fa-layer-group text-purple-400"></i>
+                        <span>المستوى 1</span>
+                    </div>
+                    <p class="text-xs text-yellow-400 mt-2">سيكون هذا الاختبار متاحًا قريبًا</p>
+                    <div class="absolute top-4 left-4 badge badge-purple">قريباً</div>
+                </div>
+                
+                <!-- Exam Card: Writing -->
+                <div class="card p-6 flex flex-col items-center text-center">
+                    <h3 class="text-sm font-light text-gray-400">8150</h3>
+                    <h2 class="text-lg font-bold my-2">Reading (1)</h2>
+                    <p class="text-sm text-gray-400 mb-2">سؤال: 45 - دقيقة: 4</p>
+                    <div class="text-sm text-gray-400 flex items-center mb-1 space-x-2 space-x-reverse">
+                        <i class="fa-solid fa-circle-info text-blue-400"></i>
+                        <span>أساسي</span>
+                    </div>
+                    <div class="text-sm text-gray-400 flex items-center mb-1 space-x-2 space-x-reverse">
+                        <i class="fa-solid fa-layer-group text-purple-400"></i>
+                        <span>المستوى 1</span>
+                    </div>
+                    <p class="text-sm text-gray-400 mt-2">أسئلة صح/خطأ</p>
+                    <p class="text-sm text-gray-400 mb-4">أسئلة اختيار متعدد</p>
+                    <button class="w-full btn-primary flex items-center justify-center space-x-2 space-x-reverse">
+                        <i class="fa-solid fa-play ml-2"></i>
+                        <span>بدء الاختبار</span>
+                    </button>
+                    <div class="absolute top-4 left-4 badge badge-green">متاح</div>
+                </div>
+    
+                <!-- Exam Card: Language Use -->
+                <div class="card p-6 flex flex-col items-center text-center">
+                    <h3 class="text-sm font-light text-gray-400">8153</h3>
+                    <h2 class="text-lg font-bold my-2">Language Use</h2>
+                    <div class="text-sm text-gray-400 flex items-center mb-1 space-x-2 space-x-reverse">
+                        <i class="fa-solid fa-circle-info text-blue-400"></i>
+                        <span>أساسي</span>
+                    </div>
+                    <div class="text-sm text-gray-400 flex items-center mb-1 space-x-2 space-x-reverse">
+                        <i class="fa-solid fa-layer-group text-purple-400"></i>
+                        <span>المستوى 1</span>
+                    </div>
+                    <p class="text-xs text-yellow-400 mt-2">سيكون هذا الاختبار متاحًا قريبًا</p>
+                    <div class="absolute top-4 left-4 badge badge-purple">قريباً</div>
+                </div>
+                
+                <!-- Exam Card: Professional Grammar -->
+                <div class="card p-6 flex flex-col items-center text-center">
+                    <h3 class="text-sm font-light text-gray-400">8109</h3>
+                    <h2 class="text-lg font-bold my-2">النحو الوظيفي</h2>
+                    <div class="text-sm text-gray-400 flex items-center mb-1 space-x-2 space-x-reverse">
+                        <i class="fa-solid fa-circle-info text-blue-400"></i>
+                        <span>عام</span>
+                    </div>
+                    <div class="text-sm text-gray-400 flex items-center mb-1 space-x-2 space-x-reverse">
+                        <i class="fa-solid fa-layer-group text-purple-400"></i>
+                        <span>المستوى 1</span>
+                    </div>
+                    <p class="text-xs text-yellow-400 mt-2">سيكون هذا الاختبار متاحًا قريبًا</p>
+                    <div class="absolute top-4 left-4 badge badge-purple">قريباً</div>
+                </div>
+            </div>
+            
+            <div id="level-2-exams" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6 hidden">
+                <div class="text-center p-8 text-gray-400">
+                    <p>لا توجد امتحانات في هذا المستوى حاليًا.</p>
+                </div>
+            </div>
+            
+            <div id="level-3-exams" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6 hidden">
+                <div class="text-center p-8 text-gray-400">
+                    <p>لا توجد امتحانات في هذا المستوى حاليًا.</p>
+                </div>
+            </div>
+    
+            <div id="level-4-exams" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6 hidden">
+                <div class="text-center p-8 text-gray-400">
+                    <p>لا توجد امتحانات في هذا المستوى حاليًا.</p>
+                </div>
+            </div>
+    
+        </div>
+    </div>
+    
+    <!-- Study Plan Page (NEW) -->
+    <div id="study-plan-page" class="page-transition w-full z-10 p-8">
+        <div class="container mx-auto">
+            <header class="flex flex-col items-center text-center mb-12">
+                <!-- Back Button -->
+                <button id="back-to-main-btn-study-plan" class="absolute top-8 right-8 flex items-center text-gray-400 hover:text-white transition-colors duration-200">
+                    <i class="fa-solid fa-arrow-right-long ml-2"></i>
+                    <span>العودة للواجهة الرئيسية</span>
+                </button>
+                <h1 class="text-4xl font-bold mb-2">شجرة الخطة الدراسية</h1>
+                <p class="text-lg text-gray-400">
+                    استكشف المواد الأكاديمية وتقدمك من خلال شجرة دراسية منظمة
+                </p>
+            </header>
+            
+            <div id="study-tree-container" class="study-tree">
+                <!-- The tree will be dynamically generated here by JavaScript -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Dashboard Page (Initially Hidden) -->
+    <div id="dashboard-page" class="page-transition w-full z-10 p-8">
+        <div class="container mx-auto">
+            <!-- Header Section with Back Button -->
+            <header class="flex justify-between items-center mb-12">
+                <!-- Back Button -->
+                <button id="back-to-main-btn-dashboard" class="flex items-center text-gray-400 hover:text-white transition-colors duration-200">
+                    <i class="fa-solid fa-arrow-right-long ml-2"></i>
+                    <span>العودة</span>
+                </button>
+                
+                <div class="flex-grow text-center">
+                    <h1 class="text-4xl font-bold text-white mb-1">لوحة التحكم</h1>
+                    <p class="text-gray-300">مرحباً بك، علي! إليك ملخص أدائك.</p>
+                </div>
+
+                <div class="flex items-center space-x-4 space-x-reverse">
+                    <button class="toggle-btn flex items-center">
+                        <i class="fa-solid fa-moon ml-2"></i>
+                        الوضع الليلي
+                    </button>
+                    <div class="relative">
+                        <button id="profileBtn" class="w-12 h-12 rounded-full overflow-hidden border-2 border-white focus:outline-none">
+                            <img src="https://placehold.co/100x100/A0AEC0/ffffff?text=U" alt="Profile Picture" class="w-full h-full object-cover">
+                        </button>
+                    </div>
+                </div>
+            </header>
+
+            <!-- Stats Cards Section -->
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-12">
+                <div class="card p-6 flex flex-col items-center">
+                    <i class="fa-solid fa-list-check text-4xl text-blue-400 mb-4"></i>
+                    <h3 class="text-2xl font-bold">15</h3>
+                    <p class="text-gray-400">امتحان منجز</p>
+                </div>
+                
+                <div class="card p-6 flex flex-col items-center">
+                    <i class="fa-solid fa-graduation-cap text-4xl text-green-400 mb-4"></i>
+                    <h3 class="text-2xl font-bold">85%</h3>
+                    <p class="text-gray-400">متوسط العلامة</p>
+                </div>
+
+                <div class="card p-6 flex flex-col items-center">
+                    <i class="fa-solid fa-clock-rotate-left text-4xl text-purple-400 mb-4"></i>
+                    <h3 class="text-2xl font-bold">أدب إنجليزي</h3>
+                    <p class="text-gray-400">آخر امتحان</p>
+                </div>
+
+                <div class="card p-6 flex flex-col items-center">
+                    <i class="fa-solid fa-chart-line text-4xl text-yellow-400 mb-4"></i>
+                    <h3 class="text-2xl font-bold">75%</h3>
+                    <p class="text-gray-400">مسار التعلم</p>
+                </div>
+            </div>
+
+            <!-- Performance Chart Section -->
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 mb-12">
+                <div class="card p-6">
+                    <h2 class="text-xl font-bold mb-4">تطور الأداء</h2>
+                    <!-- A simple static representation of a chart -->
+                    <div class="w-full h-40 bg-gray-700 rounded-lg flex items-center justify-center p-4">
+                        <div class="w-full flex flex-col items-start space-y-4">
+                            <span class="text-sm">75%</span>
+                            <div class="progress-bar"></div>
+                            <p class="text-xs text-gray-400">التقدم لهذا الشهر</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="card p-6">
+                    <h2 class="text-xl font-bold mb-4">خريطة التقدم</h2>
+                    <p class="text-gray-400 mb-4">
+                        تعرض هذه الخريطة المواضيع التي أتقنتها والمواضيع التي تحتاج إلى مراجعة.
+                    </p>
+                    <div class="flex flex-col space-y-4">
+                        <div class="bg-gray-700 rounded-full h-8 flex items-center px-4">
+                            <i class="fa-solid fa-check-circle text-green-400 ml-2"></i>
+                            <span class="font-semibold text-sm">مقدمة في الأدب</span>
+                            <div class="flex-grow"></div>
+                            <span class="text-green-400 text-sm">متقن</span>
+                        </div>
+                        <div class="bg-gray-700 rounded-full h-8 flex items-center px-4">
+                            <i class="fa-solid fa-minus-circle text-yellow-400 ml-2"></i>
+                            <span class="font-semibold text-sm">تحليل النصوص الشعرية</span>
+                            <div class="flex-grow"></div>
+                            <span class="text-yellow-400 text-sm">بحاجة لمراجعة</span>
+                        </div>
+                        <div class="bg-gray-700 rounded-full h-8 flex items-center px-4">
+                            <i class="fa-solid fa-question-circle text-red-400 ml-2"></i>
+                            <span class="font-semibold text-sm">الرواية الإنجليزية الحديثة</span>
+                            <div class="flex-grow"></div>
+                            <span class="text-red-400 text-sm">ضعيف</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Start New Exam Section -->
+            <div class="flex justify-center">
+                <a href="#" class="btn-primary flex items-center space-x-2 space-x-reverse text-lg">
+                    <i class="fa-solid fa-play ml-2"></i>
+                    ابدأ امتحاناً جديداً
+                </a>
+            </div>
+        </div>
+    </div>
+    
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const loginPage = document.getElementById('login-page');
+            const mainHubPage = document.getElementById('main-hub-page');
+            const dashboardPage = document.getElementById('dashboard-page');
+            const materialsPage = document.getElementById('materials-page');
+            const examsPage = document.getElementById('exams-page');
+            const studyPlanPage = document.getElementById('study-plan-page'); // NEW: Study Plan Page
+            
+            const loginForm = document.getElementById('login-form');
+            const guestLoginBtn = document.getElementById('guest-login-btn');
+            const dashboardLink = document.getElementById('dashboard-link');
+            const materialsLink = document.getElementById('materials-link');
+            const examsLink = document.getElementById('exams-link');
+            const studyPlanLink = document.getElementById('study-plan-link'); // NEW: Study Plan Link
+            const backToMainBtnDashboard = document.getElementById('back-to-main-btn-dashboard');
+            const backToMainBtnMaterials = document.getElementById('back-to-main-btn-materials');
+            const backToMainBtnExams = document.getElementById('back-to-main-btn-exams');
+            const backToMainBtnStudyPlan = document.getElementById('back-to-main-btn-study-plan'); // NEW: Study Plan Back Button
+
+            // Get all materials tab buttons and material content sections
+            const materialsTabButtons = document.querySelectorAll('#materials-page .tab-btn');
+            const materialSections = [
+                document.getElementById('level-1-materials'),
+                document.getElementById('level-2-materials'),
+                document.getElementById('level-3-materials'),
+                document.getElementById('level-4-materials')
+            ];
+            
+            // Get all exams tab buttons and exam content sections
+            const examsTabButtons = document.querySelectorAll('#exams-page .tab-btn');
+            const examSections = [
+                document.getElementById('level-1-exams'),
+                document.getElementById('level-2-exams'),
+                document.getElementById('level-3-exams'),
+                document.getElementById('level-4-exams')
+            ];
+
+            // Data for the study plan tree
+            const studyPlanData = [
+                {
+                    level: 1,
+                    label: "مستوى 1",
+                    courses: [
+                        { name: "اللغة العربية (1)", code: "0111" },
+                        { name: "اللغة الانجليزية (1)", code: "0113" },
+                        { name: "المهارات الحياتية", code: "0106" },
+                        { name: "Reading (1)", code: "8150" },
+                        { name: "Language Use", code: "8153" },
+                        { name: "النحو الوظيفي", code: "8109" }
+                    ]
+                },
+                {
+                    level: 2,
+                    label: "مستوى 2",
+                    courses: [
+                        { name: "Listening Skills", code: "8255" },
+                        { name: "English Proficiency (1)", code: "8256" },
+                        { name: "Writing (1)", code: "8253" }
+                    ]
+                },
+                {
+                    level: 3,
+                    label: "مستوى 3",
+                    courses: [
+                        { name: "Literature(2): A Survey of English Lit.", code: "8355" },
+                        { name: "English Proficiency (2)", code: "8353" },
+                        { name: "Structure (II)", code: "8354" },
+                        { name: "Literature(I): Literary Appreciation", code: "8352" },
+                        { name: "Romantic Literature", code: "8358" }
+                    ]
+                },
+                {
+                    level: 4,
+                    label: "مستوى 4",
+                    courses: [
+                        { name: "Literature(III): The English Novel", code: "8451" },
+                        { name: "Discourse Analysis", code: "8459" },
+                        { name: "Translation (II)", code: "8453" },
+                        { name: "Literature (IV): Drama", code: "8454" }
+                    ]
+                }
+            ];
+
+            // Function to generate the study plan tree
+            function createStudyTree() {
+                const container = document.getElementById('study-tree-container');
+                container.innerHTML = ''; // Clear previous content
+
+                studyPlanData.forEach((levelData, index) => {
+                    const levelContainer = document.createElement('div');
+                    levelContainer.classList.add('study-tree-level', 'relative', 'w-full', 'md:w-auto', 'max-w-full');
+                    
+                    const levelHeader = document.createElement('h3');
+                    levelHeader.textContent = `المستوى ${levelData.level}`;
+                    levelHeader.classList.add('text-xl', 'font-bold', 'text-center', 'mb-4', 'mt-8', 'md:mt-0', 'w-full');
+                    container.appendChild(levelHeader);
+
+                    const coursesContainer = document.createElement('div');
+                    coursesContainer.classList.add('flex', 'flex-col', 'md:flex-row', 'items-center', 'justify-center', 'gap-8', 'w-full');
+                    
+                    levelData.courses.forEach(course => {
+                        const courseNode = document.createElement('div');
+                        courseNode.classList.add('study-tree-node');
+                        courseNode.innerHTML = `
+                            <h4 class="text-sm md:text-md">${course.name}</h4>
+                            <p class="text-xs text-gray-400">رمز المادة: ${course.code}</p>
+                        `;
+                        coursesContainer.appendChild(courseNode);
+                    });
+
+                    levelContainer.appendChild(coursesContainer);
+                    container.appendChild(levelContainer);
+                });
+            }
+
+            // Function to handle the transition from login to main hub
+            function handleLoginTransition() {
+                loginPage.classList.remove('page-active');
+                loginPage.classList.add('page-transition');
+                
+                setTimeout(() => {
+                    mainHubPage.style.display = 'block';
+                    mainHubPage.classList.remove('page-transition');
+                    mainHubPage.classList.add('page-active');
+                    loginPage.style.display = 'none';
+                }, 500);
+            }
+
+            // Function to handle the transition from main hub to dashboard
+            function handleDashboardTransition() {
+                mainHubPage.classList.remove('page-active');
+                mainHubPage.classList.add('page-transition');
+
+                setTimeout(() => {
+                    dashboardPage.style.display = 'block';
+                    dashboardPage.classList.remove('page-transition');
+                    dashboardPage.classList.add('page-active');
+                    mainHubPage.style.display = 'none';
+                }, 500);
+            }
+            
+            // Function to handle the transition from main hub to materials page
+            function handleMaterialsTransition() {
+                mainHubPage.classList.remove('page-active');
+                mainHubPage.classList.add('page-transition');
+
+                setTimeout(() => {
+                    materialsPage.style.display = 'block';
+                    materialsPage.classList.remove('page-transition');
+                    materialsPage.classList.add('page-active');
+                    mainHubPage.style.display = 'none';
+                }, 500);
+            }
+            
+            // Function to handle the transition from main hub to exams page
+            function handleExamsTransition() {
+                mainHubPage.classList.remove('page-active');
+                mainHubPage.classList.add('page-transition');
+            
+                setTimeout(() => {
+                    examsPage.style.display = 'block';
+                    examsPage.classList.remove('page-transition');
+                    examsPage.classList.add('page-active');
+                    mainHubPage.style.display = 'none';
+                }, 500);
+            }
+
+            // NEW: Function to handle the transition from main hub to study plan page
+            function handleStudyPlanTransition() {
+                mainHubPage.classList.remove('page-active');
+                mainHubPage.classList.add('page-transition');
+            
+                setTimeout(() => {
+                    studyPlanPage.style.display = 'block';
+                    studyPlanPage.classList.remove('page-transition');
+                    studyPlanPage.classList.add('page-active');
+                    mainHubPage.style.display = 'none';
+                    createStudyTree(); // Generate the tree when the page is shown
+                }, 500);
+            }
+
+            // Function to handle the transition back from any sub-page to main hub
+            function handleBackToMainTransition(currentPage) {
+                currentPage.classList.remove('page-active');
+                currentPage.classList.add('page-transition');
+
+                setTimeout(() => {
+                    mainHubPage.style.display = 'block';
+                    mainHubPage.classList.remove('page-transition');
+                    mainHubPage.classList.add('page-active');
+                    currentPage.style.display = 'none';
+                }, 500);
+            }
+
+            // Event listener for the main login button
+            loginForm.addEventListener('submit', (event) => {
+                event.preventDefault();
+                handleLoginTransition();
+            });
+
+            // Event listener for the guest login button
+            guestLoginBtn.addEventListener('click', (event) => {
+                event.preventDefault();
+                handleLoginTransition();
+            });
+
+            // Event listener for the "Student Dashboard" link on the main hub
+            dashboardLink.addEventListener('click', (event) => {
+                event.preventDefault();
+                handleDashboardTransition();
+            });
+            
+            // Event listener for the "Materials" link on the main hub
+            materialsLink.addEventListener('click', (event) => {
+                event.preventDefault();
+                handleMaterialsTransition();
+            });
+            
+            // Event listener for the "Exams" link on the main hub
+            examsLink.addEventListener('click', (event) => {
+                event.preventDefault();
+                handleExamsTransition();
+            });
+
+            // NEW: Event listener for the "Study Plan" link on the main hub
+            studyPlanLink.addEventListener('click', (event) => {
+                event.preventDefault();
+                handleStudyPlanTransition();
+            });
+
+            // Event listener for the "Back to Main" button on the dashboard
+            backToMainBtnDashboard.addEventListener('click', (event) => {
+                event.preventDefault();
+                handleBackToMainTransition(dashboardPage);
+            });
+            
+            // Event listener for the "Back to Main" button on the materials page
+            backToMainBtnMaterials.addEventListener('click', (event) => {
+                event.preventDefault();
+                handleBackToMainTransition(materialsPage);
+            });
+            
+            // Event listener for the "Back to Main" button on the exams page
+            backToMainBtnExams.addEventListener('click', (event) => {
+                event.preventDefault();
+                handleBackToMainTransition(examsPage);
+            });
+            
+            // NEW: Event listener for the "Back to Main" button on the study plan page
+            backToMainBtnStudyPlan.addEventListener('click', (event) => {
+                event.preventDefault();
+                handleBackToMainTransition(studyPlanPage);
+            });
+
+
+            // Event listeners for the new tabs to show/hide content
+            materialsTabButtons.forEach(button => {
+                button.addEventListener('click', () => {
+                    materialsTabButtons.forEach(btn => btn.classList.remove('active'));
+                    button.classList.add('active');
+
+                    const tabIndex = Array.from(materialsTabButtons).indexOf(button);
+
+                    materialSections.forEach(section => section.classList.add('hidden'));
+
+                    materialSections[tabIndex].classList.remove('hidden');
+                });
+            });
+            
+            // NEW: Event listeners for the exams tabs
+            examsTabButtons.forEach(button => {
+                button.addEventListener('click', () => {
+                    examsTabButtons.forEach(btn => btn.classList.remove('active'));
+                    button.classList.add('active');
+            
+                    const tabIndex = Array.from(examsTabButtons).indexOf(button);
+            
+                    examSections.forEach(section => section.classList.add('hidden'));
+            
+                    examSections[tabIndex].classList.remove('hidden');
+                });
+            });
+        });
+    </script>
+</body>
+</html>
